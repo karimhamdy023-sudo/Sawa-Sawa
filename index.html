@@ -118,9 +118,9 @@ function render(){
   const subs=p.subjects.map(s=>{
     const ul=el('ul');ul.dataset.s=id+s.id;
     s.lessons.forEach(l=>{const box=el('input',{type:'checkbox',checked:l.d});box.onchange=()=>{l.d=box.checked;save(id)};
-      ul.append(el('li',{className:l.d?'done':''},el('label',{},box,el('span',{textContent:l.t,title:l.t})),del('حذف الدرس',()=>{s.lessons=s.lessons.filter(z=>z!==l);save(id)})))});
+      ul.append(el('li',{className:l.d?'done':''},el('label',{},box,el('span',{textContent:l.t,title:l.t})),del('حذف الدرس',()=>{['p1','p2'].forEach(k=>{data[k].subjects.forEach(m=>{if(m.id===s.id||m.name===s.name)m.lessons=m.lessons.filter(z=>z.id!==l.id)})});['p1','p2'].forEach(save)})))});
     return el('section',{className:'card'},el('div',{className:'sh'},el('div',{className:'row'},el('h2',{textContent:s.name}),el('span',{className:'pill',textContent:stats(s.lessons)[0]+'/'+s.lessons.length}),el('span',{className:'grow'}),el('b',{textContent:num(s.lessons)+'%'}),
-      del('حذف المادة',()=>{p.subjects=p.subjects.filter(z=>z!==s);save(id)})),bar(num(s.lessons))),
+      del('حذف المادة',()=>{['p1','p2'].forEach(k=>{data[k].subjects=data[k].subjects.filter(m=>m.id!==s.id&&m.name!==s.name)});['p1','p2'].forEach(save)})),bar(num(s.lessons))),
       ul,addForm(id+s.id,'اكتب اسم الدرس الجديد...','+ إضافة',v=>{const lid=uid();['p1','p2'].forEach(k=>{const list=data[k].subjects;let m=list.find(z=>z.id===s.id)||list.find(z=>z.name===s.name);if(!m){m={id:s.id,name:s.name,lessons:[]};list.push(m)}m.lessons.push({id:lid,t:v,d:false})});['p1','p2'].forEach(save)}));
   });
   app.replaceChildren(board,tools,title,...subs);
